@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正版软件授权备案证书核验</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:#f5f6f8;color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{background:#fff;border-radius:12px;padding:36px 28px;max-width:440px;width:calc(100% - 48px);
+        box-shadow:0 2px 14px rgba(0,0,0,.06);text-align:center}
+  .seal{width:52px;height:52px;border:2px solid #1a7f37;border-radius:50%;margin:0 auto 16px;
+        display:flex;align-items:center;justify-content:center;color:#1a7f37;font-size:24px}
+  h1{font-size:18px;margin:0 0 14px;font-weight:600}
+  p{font-size:14px;line-height:1.7;color:#555;margin:10px 0}
+  a{color:#1a7f37;word-break:break-all;font-size:13px}
+  #manual{display:none;margin-top:18px;padding-top:16px;border-top:1px solid #eee}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="seal">&#10003;</div>
+  <h1>正版软件授权备案证书核验</h1>
+  <p id="msg">正在打开核验结果…</p>
+  <div id="manual">
+    <p>若未自动跳转，请点击：<br><a id="link" href="#">打开核验结果</a></p>
+  </div>
+</div>
+<script>
+/* ================= 只需修改这一处 ================= */
+/* 平台核验页域名：平台重新发布换域名时，只改这一行 */
+var VERIFY_BASE = 'https://rgwzsrz.app.workbuddy.host/verify';
+/* 应用分享码：一般不变；若平台换码，同步改这里 */
+var SHARECODE = 'GTTBDUJOBW';
+/* ================================================= */
+var id = new URLSearchParams(location.search).get('id') || '';
+var msg = document.getElementById('msg');
+if (!id) {
+  msg.textContent = '链接缺少证书编号，请重新扫描证书上的二维码。';
+} else {
+  var url = VERIFY_BASE + '?id=' + encodeURIComponent(id) + '&sharecode=' + encodeURIComponent(SHARECODE);
+  document.getElementById('link').href = url;
+  document.getElementById('manual').style.display = 'block';
+  location.replace(url);
+}
+</script>
+</body>
+</html>
